@@ -1,0 +1,21 @@
+<div class="p-4 border rounded-md bg-gray-50 mt-4 relative z-10">
+   <textarea 
+   (click)="$event.stopPropagation()"   
+    [(ngModel)]="editedContent"
+    rows="4"
+    class="w-full border rounded-lg p-2 mb-3  z-20 focus:ring-2 edit-post-container "
+    placeholder="Edit post content...">
+    
+  </textarea>
+
+  <input type="file" (change)="onImageChange($event)" class="mb-3" />
+
+  <div class="flex justify-end gap-2">
+    <button (click)="submitUpdate()" class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700">
+      Save Changes
+    </button>
+    <button (click)="cancel.emit()" class="bg-gray-400 text-white px-4 py-2 rounded-md hover:bg-gray-500">
+      Cancel
+    </button>
+  </div>
+</div>

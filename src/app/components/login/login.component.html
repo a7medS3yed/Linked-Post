@@ -1,0 +1,65 @@
+<section class="my-8 w-full max-w-2xl mx-auto px-4 flex flex-col gap-6">
+    <!-- Title -->
+    <h2 class="text-3xl md:text-5xl text-center font-extrabold text-blue-700">
+        Linked Posts
+    </h2>
+
+    @if(errorMassage) {
+    <div class="bg-red-400" role="alert">
+        <i class="fas fa-exclamation-triangle"></i> {{ errorMassage }}
+    </div>
+    }
+    <!-- Form -->
+    <form [formGroup]="loginForm" (ngSubmit)="login(loginForm)"
+        class="p-6 bg-white shadow-lg rounded-2xl flex flex-col gap-5">
+        <h4 class="text-xl md:text-2xl font-semibold text-blue-700 text-center">
+            Login Now
+        </h4>
+
+
+
+        <!-- Email -->
+        <input formControlName="email" placeholder="Type your email..." type="email"
+            class="bg-gray-50 border border-gray-300 text-gray-900 text-base rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 block w-full p-3" />
+        @if(loginForm.get('email')?.touched && loginForm.get('email')?.invalid) {
+
+        @if(loginForm.get('email')?.errors?.['required']) {
+        <div class="text-red-500 block">*Email is required.</div>
+        }
+        @if(loginForm.get('name')?.errors?.['email']) {
+        <div class="text-red-500 block">*Please enter a valid email address.</div>
+
+        }
+
+        }
+
+        <!-- Password -->
+        <input formControlName="password" placeholder="Type your password..." type="password"
+            class="bg-gray-50 border border-gray-300 text-gray-900 text-base rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 block w-full p-3" />
+        @if(loginForm.get('password')?.touched && loginForm.get('password')?.invalid) {
+
+        @if(loginForm.get('password')?.errors?.['required']) {
+        <div class="text-red-500 block">*Password is required.</div>
+        }
+        @if(loginForm.get('password')?.errors?.['minlength']) {
+        <div class="text-red-500 block">*Password must be at least 6 characters.</div>
+        }
+        }
+
+
+
+        <!-- Submit Button -->
+        <button [disabled]="loadding" type="submit" class="w-full py-3 mt-4 text-base font-semibold text-white 
+         bg-blue-600 rounded-lg shadow-md 
+         hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-300 
+         transition flex items-center justify-center gap-2
+         disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-blue-600">
+            Sign In
+            @if(loadding) {
+            <span class="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+            }
+        </button>
+
+
+    </form>
+</section>

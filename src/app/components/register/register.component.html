@@ -1,0 +1,113 @@
+<section class="my-8 w-full max-w-2xl mx-auto px-4 flex flex-col gap-6">
+    <!-- Title -->
+    <h2 class="text-3xl md:text-5xl text-center font-extrabold text-blue-700">
+        Linked Posts
+    </h2>
+
+    @if(errorMassage) {
+    <div class="bg-red-400" role="alert">
+        <i class="fas fa-exclamation-triangle"></i> {{ errorMassage }}
+    </div>
+    }
+    <!-- Form -->
+    <form [formGroup]="registerForm" (ngSubmit)="signUp(registerForm)"
+        class="p-6 bg-white shadow-lg rounded-2xl flex flex-col gap-5">
+        <h4 class="text-xl md:text-2xl font-semibold text-blue-700 text-center">
+            Register Now
+        </h4>
+
+        <!-- Name -->
+        <input formControlName="name" placeholder="Type your name..." type="text"
+            class="bg-gray-50 border border-gray-300 text-gray-900 text-base rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 block w-full p-3" />
+        @if(registerForm.get('name')?.touched && registerForm.get('name')?.invalid) {
+
+        @if(registerForm.get('name')?.errors?.['required']) {
+        <div class="text-red-500 block">*Name is required.</div>
+        }
+        @if(registerForm.get('name')?.errors?.['minlength']) {
+        <div class="text-red-500 block">*Name must be at least 3 characters.</div>
+        }
+        @if(registerForm.get('name')?.errors?.['maxlength']) {
+        <div class="text-red-500 block">*Name cannot exceed 50 characters.</div>
+        }
+        }
+
+        <!-- Email -->
+        <input formControlName="email" placeholder="Type your email..." type="email"
+            class="bg-gray-50 border border-gray-300 text-gray-900 text-base rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 block w-full p-3" />
+        @if(registerForm.get('email')?.touched && registerForm.get('email')?.invalid) {
+
+        @if(registerForm.get('email')?.errors?.['required']) {
+        <div class="text-red-500 block">*Email is required.</div>
+        }
+        @if(registerForm.get('name')?.errors?.['email']) {
+        <div class="text-red-500 block">*Please enter a valid email address.</div>
+
+        }
+
+        }
+
+        <!-- Password -->
+        <input formControlName="password" placeholder="Type your password..." type="password"
+            class="bg-gray-50 border border-gray-300 text-gray-900 text-base rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 block w-full p-3" />
+        @if(registerForm.get('password')?.touched && registerForm.get('password')?.invalid) {
+
+        @if(registerForm.get('password')?.errors?.['required']) {
+        <div class="text-red-500 block">*Password is required.</div>
+        }
+        @if(registerForm.get('password')?.errors?.['minlength']) {
+        <div class="text-red-500 block">*Password must be at least 6 characters.</div>
+        }
+        }
+
+        <!-- Confirm Password -->
+        <input formControlName="rePassword" placeholder="Confirm password..." type="password"
+            class="bg-gray-50 border border-gray-300 text-gray-900 text-base rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 block w-full p-3" />
+        @if(registerForm.touched && registerForm.hasError('mismatch')) {
+
+
+        <div class="text-red-500 block">*Passwords do not match.</div>
+
+        }
+
+        <!-- Date -->
+        <input formControlName="dateOfBirth" placeholder="Select date..." type="date"
+            class="bg-gray-50 border border-gray-300 text-gray-900 text-base rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 block w-full p-3" />
+        @if(registerForm.get('dateOfBirth')?.touched && registerForm.get('dateOfBirth')?.invalid) {
+
+        @if(registerForm.get('dateOfBirth')?.errors?.['required']) {
+        <div class="text-red-500 block">*Date of Birth is required.</div>
+        }
+        }
+
+        <!-- Gender -->
+        <div class="flex flex-wrap items-center gap-6">
+            <label class="flex items-center gap-2 cursor-pointer">
+                <input formControlName="gender" id="male" type="radio" name="gender" value="male"
+                    class="w-4 h-4 text-blue-600 border-gray-300 focus:ring-blue-500" />
+                <span class="text-sm font-medium text-gray-800">Male</span>
+            </label>
+
+            <label class="flex items-center gap-2 cursor-pointer">
+                <input formControlName="gender" id="female" type="radio" name="gender" value="female"
+                    class="w-4 h-4 text-blue-600 border-gray-300 focus:ring-blue-500" />
+                <span class="text-sm font-medium text-gray-800">Female</span>
+            </label>
+        </div>
+        @if(registerForm.get('gender')?.touched && registerForm.get('gender')?.invalid) {
+        <div class="text-red-500 block">*Gender is required.</div>
+        }
+
+        <!-- Submit Button -->
+       <button [disabled]="loadding" type="submit" class="w-full py-3 mt-4 text-base font-semibold text-white 
+         bg-blue-600 rounded-lg shadow-md 
+         hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-300 
+         transition flex items-center justify-center gap-2
+         disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-blue-600">
+            Sign In
+            @if(loadding) {
+            <span class="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+            }
+        </button>
+    </form>
+</section>
